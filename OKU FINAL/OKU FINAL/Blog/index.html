@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — Oku Restaurant</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- HEADER -->
+  <header class="main-header" role="banner">
+    <a href="../index.html" aria-label="Oku homepage">
+      <span class="logo-text">OKU</span>
+    </a>
+    <button class="menu-toggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="main-nav">
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+    </button>
+    <nav id="main-nav" aria-label="Main navigation">
+      <ul class="main-nav">
+        <li><a href="../index.html">Home</a></li>
+        <li class="has-sub">
+          <a href="../menu/index.html">Menu</a>
+          <ul class="submenu">
+            <li><a href="../menu/index.html#daySpecialsContent">Day menu</a></li>
+            <li><a href="../menu/index.html#nightSpecialsContent">Night menu</a></li>
+          </ul>
+        </li>
+        <li class="has-sub">
+          <a href="../blog/index.html">Blog</a>
+          <ul class="submenu">
+            <li><a href="../blog/events/index.html">Events</a></li>
+          </ul>
+        </li>
+        <li class="has-sub">
+          <a href="../aboutus/index.html">About us</a>
+          <ul class="submenu">
+            <li><a href="../aboutus/history/index.html">History</a></li>
+            <li><a href="../gallery/index.html">Gallery</a></li>
+          </ul>
+        </li>
+        <li><a href="../booking/index.html" class="btn-book">Book a table</a></li>
+      </ul>
+    </nav>
+    <div class="nav-overlay" aria-hidden="true"></div>
+  </header>
+
+  <!-- INTRO — matches gallery style exactly -->
+  <section class="intro" aria-label="Blog introduction">
+    <div class="fish-bg" aria-hidden="true"></div>
+    <div class="intro-content">
+      <h1 class="intro-title">Blog</h1>
+    </div>
+  </section>
+
+  <!-- CAROUSEL -->
+  <main id="main-content">
+    <section class="carousel-section" aria-label="Blog posts">
+
+      <button class="carousel-btn carousel-btn--prev" aria-label="Previous slide">←</button>
+      <button class="carousel-btn carousel-btn--next" aria-label="Next slide">→</button>
+
+      <div class="carousel-overflow">
+        <div class="carousel-track" aria-live="polite">
+
+          <article class="card" aria-label="Festive Specials">
+            <div class="card-img">
+              <img src="blog pictures/caviar.jpg"
+                   alt="Caviar Noel Bite — festive starter dish at Oku restaurant">
+            </div>
+            <div class="card-body">
+              <p class="card-tag">Seasonal</p>
+              <h2>Festive Specials</h2>
+              <p>With the Christmas season approaching, indulge in our curated festive specials created to celebrate the flavours of the holidays.</p>
+              <a href="Christmas Eve set menu.pdf" class="card-btn" target="_blank" rel="noopener">View Set Menu</a>
+            </div>
+          </article>
+
+          <article class="card" aria-label="The Bar">
+            <div class="card-img">
+              <img src="blog pictures/openBar.jpg"
+                   alt="Bartenders at the Oku bar shaking and stirring cocktails live">
+            </div>
+            <div class="card-body">
+              <p class="card-tag">The Bar</p>
+              <h2>Watch It Happen</h2>
+              <p>Our bartenders don't just mix drinks — they perform. Enjoy the show as they shake, stir, and create right in front of you.</p>
+            </div>
+          </article>
+
+          <article class="card" aria-label="The Kitchen">
+            <div class="card-img">
+              <img src="blog pictures/openkitchen.jpg"
+                   alt="Oku open kitchen with chefs cooking live in front of guests">
+            </div>
+            <div class="card-body">
+              <p class="card-tag">The Kitchen</p>
+              <h2>Open Kitchen</h2>
+              <p>Enjoy live cooking — our open kitchen lets you watch and interact with the chefs as every dish comes to life.</p>
+            </div>
+          </article>
+
+          <article class="card" aria-label="Musical Nights">
+            <div class="card-img">
+              <img src="blog pictures/music band.jpg"
+                   alt="Live band performing at Oku restaurant on a Friday evening">
+            </div>
+            <div class="card-body">
+              <p class="card-tag">Live Music</p>
+              <h2>Musical Fri and Sat</h2>
+              <p>Every Friday and Saturday from 8pm until 11pm, enjoy live music performances that enhance your dining experience.</p>
+            </div>
+          </article>
+
+          <article class="card" aria-label="Late Night">
+            <div class="card-img">
+              <img src="blog pictures/party.jpg"
+                   alt="DJ party at Oku restaurant late night with guests dancing">
+            </div>
+            <div class="card-body">
+              <p class="card-tag">Late Night</p>
+              <h2>Followed By</h2>
+              <p>Our DJ's unique sets for party souls from 11pm until 1am. The night is just getting started.</p>
+              <a href="events/" class="card-btn">View Events</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-label">Contacts</p>
+        <a href="tel:+818044241325" class="info">+81 (380) 44 241 1325</a>
+        <a href="mailto:oku.bar@mail.com" class="info">oku.bar@mail.com</a>
+      </div>
+      <div class="footer-logo-col">
+        <p class="footer-logo">OKU</p>
+      </div>
+      <div>
+        <p class="footer-label">Follow us</p>
+        <a href="https://instagram.com/#" target="_blank" rel="noopener noreferrer" aria-label="Oku on Instagram">
+          <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+        </a>
+        <a href="https://facebook.com/#" target="_blank" rel="noopener noreferrer" aria-label="Oku on Facebook">
+          <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+    <p class="copyright">© OKU. All rights reserved.</p>
+  </footer>
+
+  <script src="script_blog.js"></script>
+</body>
+</html>

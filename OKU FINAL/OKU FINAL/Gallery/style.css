@@ -1,0 +1,764 @@
+/*FONTS - @font-face from: https://www.w3schools.com/css/css3_fonts.asp */
+
+@font-face {
+  font-family: 'SAMENT';
+  src: url('fonts/SAMENTtrial.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Helvetica';
+  src: url('fonts/helvetica-light-587ebe5a59211.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* basic reset w3schools: https://www.w3schools.com/css/css3_box-sizing.asp*/
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figure {
+  margin: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+
+/* BASE */
+body {
+  background: #3a0000;
+  color: #dac9b8;
+  font-family: 'Helvetica', Arial, sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+
+h1, h2, h3,
+.intro-title,
+.frame-title,
+.frame-title--large,
+.logo-text,
+.footer-logo {
+  font-family: 'SAMENT', serif !important;
+}
+
+/* skip link for accessibility, learned from mdn docs */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+
+/*HEADER*/
+
+.main-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(20px, 4vw, 60px);
+  z-index: 200;
+  background: transparent;
+  transition: background 0.2s;
+}
+
+
+.main-header.scrolled {
+  background: rgba(42, 0, 0, 0.93);
+  backdrop-filter: blur(12px);
+}
+
+.logo-text {
+  font-size: 1.7rem;
+  letter-spacing: 0.28em;
+  color: #dac9b8;
+  font-family: 'SAMENT', serif !important;
+}
+
+
+/*BURGER MENU TOGGLE
+   referenced vertical burger layout from: https://css-tricks.com/hamburger-menu-with-a-side-of-react-hooks-and-styled-components/ */
+
+
+.menu-toggle {
+  display: flex;
+  flex-direction: column;      
+  justify-content: center;
+  align-items: flex-end;       
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  width: 44px;
+  height: 44px;
+  z-index: 201;
+}
+
+
+.burger-line {
+  display: block;
+  height: 1px;
+  background: #dac9b8;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* lines have different widths  */
+.burger-line:nth-child(1) { width: 22px; }
+.burger-line:nth-child(2) { width: 16px; }
+.burger-line:nth-child(3) { width: 22px; }
+
+/*made with AI*/
+.nav-open .burger-line:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+  width: 22px;
+}
+.nav-open .burger-line:nth-child(2) {
+  opacity: 0;
+}
+.nav-open .burger-line:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+  width: 22px;
+}
+
+
+/* OFF-CANVAS NAV - https://www.w3schools.com/howto/howto_js_sidenav.asp*/
+
+#main-nav {
+  position: fixed;
+  top: 0; right: 0;
+  width: min(300px, 85vw);
+  height: 100vh;
+  background: rgba(42, 0, 0, 0.93);
+  transform: translateX(100%);   /* hidden off screen to the right */
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 199;
+  padding: 100px 36px 40px;
+  overflow-y: auto;
+}
+
+
+.nav-open #main-nav {
+  transform: translateX(0);
+}
+
+/* dark overlay behind the nav panel */
+.nav-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 198;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.nav-open .nav-overlay {
+  display: block;
+  opacity: 1;
+}
+
+
+/*NAV LINKS*/
+/* vertical list for mobile */
+.main-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.main-nav > li > a {
+  display: block;
+  padding: 14px 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #dac9b8;
+  border-bottom: 1px solid rgba(218, 201, 184, 0.15);
+  transition: color 0.2s;
+}
+
+.main-nav > li > a:hover,
+.main-nav > li > a:focus-visible {
+  color: #ffffff;
+}
+
+.main-nav > li > a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+
+/*  Submenu under nav items  */
+
+.submenu {
+  padding: 4px 0 4px 18px;
+}
+
+.submenu li a {
+  display: block;
+  padding: 8px 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(218, 201, 184, 0.5);
+  transition: color 0.2s;
+}
+
+.submenu li a:hover,
+.submenu li a:focus-visible {
+  color: #ffffff;
+}
+
+
+/*  Book now button in the nav */
+
+.btn-book {
+  display: inline-block;
+  border: 1px solid rgba(218, 201, 184, 0.4) !important;
+  padding: 10px 20px !important;
+  margin-top: 20px;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.15em;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-book:hover,
+.btn-book:focus-visible {
+  background: #dac9b8;
+  color: rgba(42, 0, 0, 0.93) !important;
+}
+
+.btn-book:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/*INTRO SECTION*/
+
+.intro {
+  position: relative;
+  height: 100svh;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 clamp(24px, 6vw, 90px) clamp(48px, 7vw, 90px);
+  overflow: hidden;
+  background: #3a0000;
+}
+
+/* fish image in the background */
+.fish-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("gallery pictures/fish red.png");
+  background-repeat: no-repeat;
+  background-size: 70vmax auto;
+  background-position: 55% 48%;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+
+.intro-content {
+  position: relative;
+  z-index: 1;
+}
+
+.intro-label {
+  font-family: 'Helvetica', Arial, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(218, 201, 184, 0.5);
+  margin-bottom: 20px;
+}
+
+.intro-title {
+  font-size: clamp(4rem, 14vw, 14rem);
+  font-weight: 400;
+  line-height: 0.9;
+  color: #dac9b8;
+  white-space: nowrap;
+}
+
+.intro-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: rgba(218, 201, 184, 0.5);
+  margin-top: 36px;
+}
+
+.intro-counter {
+  position: absolute;
+  bottom: clamp(40px, 6vw, 80px);
+  right: clamp(24px, 5vw, 80px);
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-family: 'Helvetica', Arial, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  color: rgba(218, 201, 184, 0.5);
+  z-index: 1;
+}
+
+
+/*FILM STRIP*/
+
+main {
+  position: relative;
+}
+
+/* on mobile its vertical */
+.film-track {
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Individual frame card  */
+
+.frame {
+  position: relative;
+  width: 100%;
+  height: 85svh;
+  min-height: 400px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* image inside the frame */
+.frame-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.6);
+  transition: transform 0.8s ease;
+}
+
+/* zoom on hover */
+.frame:hover .frame-img {
+  transform: scale(1.03);
+}
+
+
+/* Frame overlays (gradient backgrounds over images)*/
+
+.frame-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(24px, 4vw, 50px);
+  background: linear-gradient(
+    to top,
+    rgba(42, 0, 0, 0.82) 0%,
+    rgba(42, 0, 0, 0.15) 55%,
+    transparent 100%
+  );
+}
+
+.frame-overlay--bare {
+  justify-content: center;
+  align-items: center;
+  background: rgba(42, 0, 0, 0.42);
+}
+
+.frame-overlay--bottom {
+  justify-content: flex-end;
+  background: linear-gradient(to top, rgba(42, 0, 0, 0.72) 0%, transparent 60%);
+}
+
+.frame-overlay--center {
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(24px, 5vw, 60px);
+  background: rgba(42, 0, 0, 0.55);
+}
+
+
+/* Text inside frames */
+
+.frame-num {
+  font-family: 'Helvetica', Arial, sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  color: rgba(218, 201, 184, 0.5);
+  margin-bottom: 10px;
+}
+
+.frame-title {
+  font-size: clamp(2.8rem, 8vw, 7rem);
+  font-weight: 400;
+  line-height: 0.88;
+  color: #dac9b8;
+  margin-bottom: 16px;
+}
+
+.frame-title--large {
+  font-size: clamp(3rem, 9vw, 8rem);
+}
+
+.frame-body {
+  font-size: clamp(0.82rem, 1.4vw, 0.95rem);
+  font-weight: 300;
+  line-height: 1.7;
+  color: #dac9b8;
+  max-width: 300px;
+}
+
+.frame-quote {
+  font-family: 'Helvetica', Arial, sans-serif;
+  font-size: clamp(1.4rem, 4vw, 3rem);
+  font-weight: 300;
+  font-style: bold;
+  line-height: 1.1;
+  color: #dac9b8;
+  text-align: center;
+}
+
+.frame-label-small {
+  font-family: 'Helvetica', Arial, sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(218, 201, 184, 0.5);
+  margin-bottom: 16px;
+}
+
+.frame-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(12px, 2vw, 32px);
+  margin-top: 4px;
+}
+
+.frame-keywords span {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(218, 201, 184, 0.5);
+  border: 1px solid rgba(218, 201, 184, 0.35);
+  padding: 5px 12px;
+}
+
+.frame-cta {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 12px 30px;
+  border: 1px solid #dac9b8;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #dac9b8;
+  transition: background 0.3s, color 0.3s;
+}
+
+.frame-cta:hover,
+.frame-cta:focus-visible {
+  background: #dac9b8;
+  color: #3a0000;
+}
+
+.frame-cta:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+
+/* Arrow buttons  */
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 1px solid rgba(218, 201, 184, 0.4);
+  color: #dac9b8;
+  font-size: 1rem;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.2s, color 0.2s;
+}
+
+.carousel-btn:hover,
+.carousel-btn:focus {
+  background: #dac9b8;
+  color: #3a0000;
+}
+
+.carousel-btn:focus {
+  outline: 2px solid #dac9b8;
+  outline-offset: 3px;
+}
+
+.carousel-btn--prev { left: 16px; }
+.carousel-btn--next { right: 16px; }
+
+
+/*FOOTER*/
+footer {
+  position: relative;
+  background-image: url("footer_background1.png");
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+/* dark overlay for readability */
+footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(42, 0, 0, 0.72);
+}
+
+.footer-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(50px, 7vw, 100px) clamp(20px, 5vw, 80px) clamp(30px, 4vw, 60px);
+}
+
+.footer-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(218, 201, 184, 0.5);
+  margin-bottom: 10px;
+}
+
+.footer-link {
+  display: block;
+  font-size: 0.85rem;
+  color: #dac9b8;
+  margin-bottom: 4px;
+  transition: color 0.2s;
+}
+
+.footer-link:hover,
+.footer-link:focus-visible {
+  color: #ffffff;
+}
+
+.footer-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.footer-logo {
+  font-size: 2.5rem;
+  letter-spacing: 0.35em;
+  color: #dac9b8;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 18px;
+  margin-top: 6px;
+}
+
+.footer-socials a {
+  font-size: 1rem;
+  color: rgba(218, 201, 184, 0.5);
+  transition: color 0.2s;
+}
+
+.footer-socials a:hover,
+.footer-socials a:focus-visible {
+  color: #ffffff;
+}
+
+.footer-socials a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.footer-copy {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: rgba(218, 201, 184, 0.5);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px clamp(20px, 5vw, 80px) clamp(24px, 3vw, 40px);
+  border-top: 1px solid rgba(218, 201, 184, 0.15);
+}
+
+
+/*  DESKTOP  900px and up. referenced css media queries from: https://www.w3schools.com/css/css_rwd_mediaqueries.asp */
+
+@media (min-width: 900px) {
+
+  /* hide burger, show normal nav */
+  .menu-toggle { display: none; }
+
+  /* reset the off-canvas nav to just be inline */
+  #main-nav {
+    position: static;
+    width: auto;
+    height: auto;
+    background: none;
+    transform: none;
+    padding: 0;
+    overflow: visible;
+  }
+
+  /* horizontal nav links */
+  .main-nav {
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .main-nav > li {
+    position: relative;
+  }
+
+  .main-nav > li > a {
+    border-bottom: none;
+    padding: 0;
+    font-size: 0.72rem;
+  }
+
+  /* dropdown submenu on hover */
+  .submenu {
+    position: absolute;
+    top: calc(100% + 14px);
+    left: 0;
+    background: rgba(42, 0, 0, 0.97);
+    border: 1px solid rgba(218, 201, 184, 0.15);
+    min-width: 160px;
+    width: max-content;
+    padding: 8px 0;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  li:hover > .submenu,
+  li:focus-within > .submenu {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .submenu li a {
+    padding: 8px 20px;
+  }
+
+  .btn-book {
+    margin-top: 0;
+  }
+
+
+  /*  Horizontal film strip on desktop */
+
+  main {
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  /* horizontal scrolling container */
+  .film-track {
+    flex-direction: row;
+    height: 100svh;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;         
+    -ms-overflow-style: none;      
+    cursor: grab;
+  }
+
+  /* hide scrollbar in webkit browsers */
+  .film-track::-webkit-scrollbar { display: none; }
+
+  .film-track.grabbing { cursor: grabbing; }
+
+  /* frame size variants for the horizontal strip */
+  .frame          { width: 60vw; height: 100svh; min-height: unset; scroll-snap-align: start; }
+  .frame--narrow  { width: 32vw; }
+  .frame--wide    { width: 80vw; }
+  .frame--end     { width: 50vw; }
+
+
+  /* --- Scroll hint text bottom right --- */
+
+  .scroll-hint-desktop {
+    display: block;
+    position: fixed;
+    bottom: 18px;
+    right: clamp(20px, 4vw, 60px);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(218, 201, 184, 0.5);
+    z-index: 150;
+  }
+
+
+  /* --- 3-column footer grid --- */
+
+  .footer-inner {
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: start;
+  }
+
+  .footer-col--center { text-align: center; }
+
+  .footer-col--right  { text-align: right; }
+  .footer-col--right .footer-socials { justify-content: flex-end; }
+}

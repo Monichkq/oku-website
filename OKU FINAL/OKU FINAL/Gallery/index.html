@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — Oku Restaurant</title>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+
+  <!-- HEADER -->
+  <header class="main-header" role="banner">
+      <span class="logo-text">OKU</span>
+    </a>
+    <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+    </button>
+    <nav id="main-nav" aria-label="Main navigation">
+      <ul class="main-nav">
+        <li><a href="../../index.html">Home</a></li>
+        <li>
+          <a href="../../menu/index.html">Menu</a>
+          <ul class="submenu" aria-label="Menu submenu">
+            <li><a href="../../menu/index.html#daySpecialsContent">Day menu</a></li>
+            <li><a href="../../menu/index.html#nightSpecialsContent">Night menu</a></li>
+          </ul>
+        </li>
+        <li>
+         <a href="../blog/index.html">Blog</a>
+          <ul class="submenu" aria-label="Blog submenu">
+            <li><a href="../../blog/events/index.html">Events</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="../../aboutus/index.html">About us</a>
+          <ul class="submenu" aria-label="About us submenu">
+            <li><a href="../../aboutus/history/index.html">History</a></li>
+            <li><a href="../../aboutus/gallery/index.html">Gallery</a></li>
+          </ul>
+        </li>
+        <li><a href="../../booking/index.html" class="btn-book">Book a table</a></li>
+      </ul>
+    </nav>
+    <div class="nav-overlay" aria-hidden="true"></div>
+  </header>
+
+  <!-- INTRO SCREEN (vertical, before horizontal strip) -->
+  <section class="intro" aria-label="Gallery introduction">
+    <div class="fish-bg" aria-hidden="true"></div>
+    <div class="intro-content">
+      <h1 class="intro-title">Gallery</h1>
+      <p class="intro-hint" aria-hidden="true">
+      </p>
+    </div>
+  </section>
+
+  <!-- HORIZONTAL FILM TRACK -->
+  <main id="main-content">
+    <div class="film-track" role="region" aria-label="Gallery film strip — scroll horizontally">
+
+      <button class="carousel-btn carousel-btn--prev" aria-label="Previous slide">←</button>
+      <button class="carousel-btn carousel-btn--next" aria-label="Next slide">→</button>
+
+
+      <!-- Atmosphere -->
+      <article class="frame" aria-label="Frame 1: The Atmosphere">
+        <img class="frame-img" src="gallery pictures/restaurant indoors.jpg"
+             alt="Oku dining room — dark warm lighting, red fish on the beige glass walls. ">
+        <div class="frame-overlay">
+          <h2 class="frame-title">The<br>Atmosphere</h2>
+          <p class="frame-body">
+            From day to night, the space transforms
+            through light, music, and movement.
+          </p>
+        </div>
+      </article>
+
+      <!-- Second picture -->
+      <article class="frame frame--narrow" aria-label="Frame 2: Interior detail">
+        <img class="frame-img" src="gallery pictures/foo, indoors.jpg"
+             alt="interior, tables and chairs, red fish on the wall">
+        <div class="frame-overlay frame-overlay--bare">
+          <p class="frame-quote">Immersive<br>Evolving<br>Alive</p>
+        </div>
+      </article>
+
+      <!--  Kitchen  -->
+      <article class="frame frame--wide" aria-label="Frame 3: The Kitchen">
+        <img class="frame-img" src="gallery pictures/kitchen.jpg"
+             alt="Oku open kitchen — chefs working in the kitchen">
+        <div class="frame-overlay">
+          <h2 class="frame-title">The<br>Kitchen</h2>
+          <div class="frame-keywords" aria-label="Kitchen values: Tradition, Precision, Balance">
+            <span>Tradition</span>
+            <span>Precision</span>
+            <span>Balance</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bathroom  -->
+      <article class="frame frame--narrow" aria-label="Frame 4: Interior details">
+        <img class="frame-img" src="gallery pictures/bathroom.jpg"
+             alt="bathroom interior.">
+        <div class="frame-overlay frame-overlay--bottom">
+          <p class="frame-label-small">Details</p>
+        </div>
+      </article>
+
+      <!-- Wine -->
+      <article class="frame" aria-label="Frame 5: The Wine">
+        <img class="frame-img" src="gallery pictures/wine fridge.jpg"
+             alt="Wine display -defferent bottles on a wooden wall shelf">
+        <div class="frame-overlay">
+          <h2 class="frame-title">The<br>Wine</h2>
+          <p class="frame-body">
+            Curated with the same attention to balance
+            and precision as our cuisine.
+          </p>
+        </div>
+      </article>
+
+      <!-- Wine glass -->
+      <article class="frame frame--narrow" aria-label="Frame 6: Wine glass detail">
+        <img class="frame-img" src="gallery pictures/wine glass.jpg"
+             alt="A glass of red wine">
+        <div class="frame-overlay frame-overlay--bare">
+          <p class="frame-quote">Balance<br>in every<br>glass</p>
+        </div>
+      </article>
+
+      <!-- Bar -->
+      <article class="frame frame--wide" aria-label="Frame 7: The Bar">
+        <img class="frame-img" src="gallery pictures/bar.jpg"
+             alt="Red bar counter with bottles at the back.">
+        <div class="frame-overlay">
+          <h2 class="frame-title">The<br>Bar</h2>
+          <p class="frame-body">
+            Intimate, refined, and deliberate —
+            the bar takes over as night falls.
+          </p>
+        </div>
+      </article>
+
+      <!-- Cocktails -->
+      <article class="frame frame--end" aria-label="Frame 8: Cocktails and reservation">
+        <img class="frame-img" src="gallery pictures/cocktails.jpg"
+             alt="2 orange cocktails.">
+        <div class="frame-overlay frame-overlay--center">
+          <h2 class="frame-title frame-title--large">Reserve<br>your<br>table</h2>
+          <a href="../../booking/index.html" class="frame-cta">Book now</a>
+        </div>
+      </article>
+
+    </div><!-- FILM TRACK -->
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-bar" aria-hidden="true">
+      <div class="progress-fill"></div>
+    </div>
+
+    <!-- SCROLL HINT DESKTOP -->
+    <p class="scroll-hint-desktop" aria-hidden="true">Scroll horizontally</p>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <p class="footer-label">Contact</p>
+        <a href="tel:+818044241325" class="footer-link">+81 (380) 44 241 1325</a>
+        <a href="mailto:oku.bar@mail.com" class="footer-link">oku.bar@mail.com</a>
+      </div>
+      <div class="footer-col footer-col--center">
+        <span class="footer-logo">OKU</span>
+      </div>
+      <div class="footer-col footer-col--right">
+        <p class="footer-label">Follow</p>
+        <div class="footer-socials">
+          <a href="https://instagram.com/#" target="_blank" rel="noopener noreferrer" aria-label="Oku on Instagram">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
+          <a href="https://facebook.com/#" target="_blank" rel="noopener noreferrer" aria-label="Oku on Facebook">
+            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <p class="footer-copy">© OKU. All rights reserved.</p>
+  </footer>
+
+  <script src="script_gallery.js"></script>
+</body>
+</html>

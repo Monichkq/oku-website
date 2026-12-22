@@ -1,0 +1,667 @@
+/*FONTS -  @font-face from: https://www.w3schools.com/css/css3_fonts.asp */
+
+@font-face {
+  font-family: 'SAMENT';
+  src: url('fonts/SAMENTtrial.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Helvetica';
+  src: url('fonts/helvetica-light-587ebe5a59211.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* basic reset - w3schools: https://www.w3schools.com/css/css3_box-sizing.asp */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figure {
+  margin: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+body {
+  background-color: #3a0000;
+  color: #DAC9B8;
+  font-family: 'Helvetica', Arial, sans-serif;
+  font-weight: 300;
+  /* hide horizontal scroll from overflow stuff */
+  overflow-x: hidden;
+}
+
+
+/* Base*/
+
+body {
+  background: #3a0000;
+  color: #dac9b8;
+  font-family: 'Helvetica', Arial, sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+
+h1, h2, h3,
+.intro-title,
+.frame-title,
+.frame-title--large,
+.logo-text,
+.footer-logo {
+  font-family: 'SAMENT', serif !important;
+}
+
+/* skip link for accessibility, learned from mdn docs */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+
+
+/*HEADER -from w3schools: https://www.w3schools.com/css/css_positioning.asp */
+
+.main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* clamp() is responsive padding, learned from css-tricks */
+  padding: 0 clamp(20px, 4vw, 60px);
+  z-index: 200;
+  transition: background 0.2s;
+}
+
+
+.main-header.scrolled {
+  background: #2a0000;
+  backdrop-filter: blur(12px);
+}
+
+.logo-text {
+  font-size: 1.7rem;
+  letter-spacing: 0.28em;
+  color: #DAC9B8;
+  font-family: 'SAMENT', serif;
+}
+
+   /*BURGER MENU TOGGLE : https://css-tricks.com/hamburger-menu-with-a-side-of-react-hooks-and-styled-components/ */
+
+
+.menu-toggle {
+  display: flex;
+  flex-direction: column;      
+  justify-content: center;
+  align-items: flex-end;       
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  width: 44px;
+  height: 44px;
+  z-index: 201;
+}
+
+
+.burger-line {
+  display: block;
+  height: 1px;
+  background: #dac9b8;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* lines have different widths */
+.burger-line:nth-child(1) { width: 22px; }
+.burger-line:nth-child(2) { width: 16px; }
+.burger-line:nth-child(3) { width: 22px; }
+
+/* made with AI */
+.nav-open .burger-line:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+  width: 22px;
+}
+.nav-open .burger-line:nth-child(2) {
+  opacity: 0;
+}
+.nav-open .burger-line:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+  width: 22px;
+}
+
+
+/* OFF-CANVAS NAV - https://www.w3schools.com/howto/howto_js_sidenav.asp*/
+
+#main-nav {
+  position: fixed;
+  top: 0; right: 0;
+  width: min(300px, 85vw);
+  height: 100vh;
+  background: rgba(42, 0, 0, 0.93);
+  transform: translateX(100%);   /* hidden off screen to the right */
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 199;
+  padding: 100px 36px 40px;
+  overflow-y: auto;
+}
+
+
+.nav-open #main-nav {
+  transform: translateX(0);
+}
+
+/* dark overlay behind the nav panel */
+.nav-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 198;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.nav-open .nav-overlay {
+  display: block;
+  opacity: 1;
+}
+
+/*NAV LINKS*/
+
+/* vertical list for mobile */
+.main-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.main-nav > li > a {
+  display: block;
+  padding: 14px 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #dac9b8;
+  border-bottom: 1px solid rgba(218, 201, 184, 0.15);
+  transition: color 0.2s;
+}
+
+.main-nav > li > a:hover,
+.main-nav > li > a:focus-visible {
+  color: #ffffff;
+}
+
+.main-nav > li > a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+
+/* Submenu under nav items */
+
+.submenu {
+  padding: 4px 0 4px 18px;
+}
+
+.submenu li a {
+  display: block;
+  padding: 8px 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(218, 201, 184, 0.5);
+  transition: color 0.2s;
+}
+
+.submenu li a:hover,
+.submenu li a:focus-visible {
+  color: #ffffff;
+}
+
+
+/*  Book now button in the nav  */
+
+.btn-book {
+  display: inline-block;
+  border: 1px solid rgba(218, 201, 184, 0.4) !important;
+  padding: 10px 20px !important;
+  margin-top: 20px;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.15em;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-book:hover,
+.btn-book:focus-visible {
+  background: #dac9b8;
+  color: rgba(42, 0, 0, 0.93) !important;
+}
+
+.btn-book:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+/*INTRO SECTION*/
+
+.intro {
+  position: relative;
+  height: 100svh;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 clamp(24px, 6vw, 90px) clamp(48px, 7vw, 90px);
+  overflow: hidden;
+  background: #3a0000;
+}
+/* fish image in the background */
+.fish-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("blog pictures/fish red.png");
+  background-repeat: no-repeat;
+  background-size: 70vmax auto;
+  background-position: 55% 48%;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+
+
+.intro-content {
+  position: relative;
+  z-index: 1;
+}
+
+.intro-title {
+  font-family: 'SAMENT', serif;
+  font-size: clamp(4rem, 14vw, 14rem);
+  font-weight: 400;
+  line-height: 0.9;
+  color: #DAC9B8;
+  white-space: nowrap;
+}
+
+
+/* REVEAL ANIMATION - learned from MDN*/
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* CAROUSEL SECTION */
+
+.carousel-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 70px 60px;
+  min-height: 45vh;
+}
+
+/* Arrow  buttons */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 1px solid rgba(218, 201, 184, 0.40);
+  color: #DAC9B8;
+  font-size: 1rem;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.2s, color 0.2s;
+}
+
+.carousel-btn:hover,
+.carousel-btn:focus {
+  background: #DAC9B8;
+  color: #3a0000;
+}
+
+.carousel-btn:focus {
+  outline: 2px solid #DAC9B8;
+  outline-offset: 3px;
+}
+
+.carousel-btn--prev {
+  left: 16px;
+}
+
+.carousel-btn--next {
+  right: 16px;
+}
+
+
+.carousel-overflow {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* all cards in a row */
+.carousel-track {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+
+
+
+/* Card */
+
+.card {
+  min-width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-img img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.card-body {
+  background: rgba(42, 0, 0, 0.60);
+  border: 1px solid rgba(218, 201, 184, 0.10);
+  border-top: none;
+  padding: 24px 30px 30px;
+}
+
+.card-tag {
+  font-family: 'HelveticaCompressed', Arial, sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #b09a87;
+  margin-bottom: 8px;
+}
+
+.card-body h2 {
+  font-family: 'SAMENT', serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+  font-weight: 400;
+  color: #DAC9B8;
+  line-height: 0.95;
+  margin-bottom: 10px;
+}
+
+.card-body p {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: #DAC9B8;
+}
+
+.card-btn {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 9px 22px;
+  border: 1px solid #DAC9B8;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #DAC9B8;
+  transition: background 0.3s, color 0.3s;
+}
+
+.card-btn:hover,
+.card-btn:focus {
+  background: #DAC9B8;
+  color: #3a0000;
+}
+
+.card-btn:focus {
+  outline: 2px solid #DAC9B8;
+  outline-offset: 3px;
+}
+
+
+/* FOOTER */
+
+footer {
+  position: relative;
+  background-image: url("footer_background1.png");
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(42, 0, 0, 0.72);
+}
+
+.footer-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 70px 40px 50px;
+}
+
+.footer-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #b09a87;
+  margin-bottom: 10px;
+}
+
+.footer-logo {
+  font-family: 'SAMENT', serif;
+  font-size: 2.5rem;
+  letter-spacing: 0.35em;
+  color: #DAC9B8;
+}
+
+.info {
+  display: block;
+  font-size: 0.9rem;
+  color: #DAC9B8;
+  margin-bottom: 4px;
+}
+
+.info:focus,
+footer a:focus {
+  outline: 2px solid #DAC9B8;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* social icons from font awesome */
+footer .fa-instagram,
+footer .fa-facebook-f {
+  font-size: 1.1rem;
+  color: #b09a87;
+  margin-right: 16px;
+  transition: color 0.2s;
+}
+
+footer a:hover .fa-instagram,
+footer a:hover .fa-facebook-f {
+  color: #DAC9B8;
+}
+
+.copyright {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  font-size: 0.7rem;
+  color: #b09a87;
+  padding: 20px 40px 30px;
+  border-top: 1px solid rgba(218, 201, 184, 0.15);
+}
+
+
+/* RESPONSIVE 
+   w3schools media queries: https://www.w3schools.com/css/css_rwd_mediaqueries.asp*/
+
+/* mobile styles  */
+@media (max-width: 768px) {
+  .main-header {
+    padding: 0 20px;
+  }
+
+  .carousel-section {
+    padding: 30px 50px 50px;
+  }
+
+  .card-img img {
+    height: 200px;
+  }
+
+  .card-body {
+    padding: 18px 16px 24px;
+  }
+
+  .footer-inner {
+    padding: 50px 20px 40px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* desktop styles  */
+@media (min-width: 769px) {
+
+  
+  .menu-toggle {
+    display: none;
+  }
+
+  
+  #main-nav {
+    position: static;
+    width: auto;
+    height: auto;
+    background: none;
+    transform: none;
+    padding: 0;
+    overflow: visible;
+  }
+
+  /* horizontal nav bar */
+  .main-nav {
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .main-nav > li {
+    position: relative;
+  }
+
+  .main-nav > li > a {
+    border-bottom: none;
+    padding: 0;
+    font-size: 0.75rem;
+  }
+
+  /* dropdown submenu on*/
+  .submenu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    background: rgba(42, 0, 0, 0.95);
+    border: 1px solid rgba(218, 201, 184, 0.15);
+    min-width: 160px;
+    padding: 8px 0;
+  }
+
+  
+  .has-sub:hover .submenu,
+  .has-sub:focus-within .submenu {
+    display: block;
+  }
+
+  .submenu li a {
+    padding: 8px 18px;
+  }
+
+  
+  .card {
+    flex-direction: row;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .card-img {
+    flex: 1.1;
+    flex-shrink: 0;
+  }
+
+  .card-img img {
+    height: 100%;
+    max-height: 380px;
+    object-fit: cover;
+  }
+
+  .card-body {
+    flex: 1;
+    border-top: 1px solid rgba(218, 201, 184, 0.10);
+    border-left: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 36px 40px;
+  }
+
+  
+  .btn-book {
+    margin-top: 0;
+  }
+}
